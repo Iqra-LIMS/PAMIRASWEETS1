@@ -6,6 +6,7 @@ import { groups, parsePricesForm } from "../../../lib/prices";
 import { priceItem } from "../../../lib/pricing";
 import { requireAdmin } from "../../../lib/auth.js";
 import { logout } from "../actions";
+import ThemeToggle from "../../../components/ThemeToggle";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "PAMIRA prices", robots: "noindex" };
@@ -50,7 +51,7 @@ export default async function Prices({ searchParams }) {
     <main className="ad">
       <header className="ad-bar">
         <h1>Prices</h1>
-        <span className="ad-links"><Link href="/admin" className="link">← Orders</Link> <Link href="/admin/account" className="link">Account</Link> <form action={logout}><button className="link">Log out</button></form></span>
+        <span className="ad-links"><ThemeToggle /> <Link href="/admin" className="link">← Orders</Link> <Link href="/admin/account" className="link">Account</Link> <form action={logout}><button className="link">Log out</button></form></span>
       </header>
       <p className="small">Change any price below and press Save. New prices apply to new orders straight away. Orders already placed keep the price they were placed at.{updated && ` Last saved ${new Date(updated).toLocaleString("en-GB", { timeZone: "Asia/Karachi" })}.`}</p>
       {msg && <p className="ad-msg" role="status">{msg}</p>}

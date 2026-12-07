@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "../../../lib/auth.js";
 import { changeAccount, signOutEverywhere, logout } from "../actions";
 import PasswordField from "../../../components/PasswordField";
+import ThemeToggle from "../../../components/ThemeToggle";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "PAMIRA admin account", robots: "noindex" };
@@ -27,7 +28,7 @@ export default async function Account({ searchParams }) {
     <main className="ad">
       <header className="ad-bar">
         <h1>Account</h1>
-        <span className="ad-links"><Link href="/admin" className="link">← Orders</Link> <form action={logout}><button className="link">Log out</button></form></span>
+        <span className="ad-links"><ThemeToggle /> <Link href="/admin" className="link">← Orders</Link> <form action={logout}><button className="link">Log out</button></form></span>
       </header>
       <p className="small">Signed in as <b>{admin.username}</b>. Last changed {new Date(admin.updatedAt).toLocaleString("en-GB", { timeZone: "Asia/Karachi" })}.</p>
       {msg && <p className="ad-msg" role="status">{msg}</p>}

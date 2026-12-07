@@ -5,6 +5,8 @@ import { COOKIE, readSession, safeNext } from "../../../lib/session.js";
 import { getAdmin } from "../../../lib/adminstore.js";
 import { login } from "../actions";
 import PasswordField from "../../../components/PasswordField";
+import ThemeToggle from "../../../components/ThemeToggle";
+import Logo from "../../../components/Logo";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "PAMIRA admin sign in", robots: "noindex" };
@@ -25,8 +27,9 @@ export default async function Login({ searchParams }) {
 
   return (
     <main className="lg">
+      <ThemeToggle className="lg-theme" />
       <form className="lg-card" action={login}>
-        <img src="/logo.png" alt="PAMIRA" />
+        <Logo />
         <h1>Admin sign in</h1>
         <p className="small">Sign in to manage orders and prices.</p>
         {error && <p className="pr-err" role="alert">{error}</p>}

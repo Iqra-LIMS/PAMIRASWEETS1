@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { getAdmin, ensureSetupCode } from "../../../lib/adminstore.js";
 import { setupAdmin } from "../actions";
 import PasswordField from "../../../components/PasswordField";
+import ThemeToggle from "../../../components/ThemeToggle";
+import Logo from "../../../components/Logo";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "PAMIRA admin setup", robots: "noindex" };
@@ -27,7 +29,7 @@ export default async function Setup({ searchParams }) {
   return (
     <Shell>
       <form className="lg-card" action={setupAdmin}>
-        <img src="/logo.png" alt="PAMIRA" />
+        <Logo />
         <h1>Create your admin account</h1>
         <p className="small">First time here. Choose the username and password you will use to sign in to the admin area.</p>
         {MESSAGES[searchParams?.error] && <p className="pr-err" role="alert">{MESSAGES[searchParams.error]}</p>}
@@ -50,5 +52,5 @@ export default async function Setup({ searchParams }) {
 }
 
 function Shell({ children }) {
-  return <main className="lg">{children}</main>;
+  return <main className="lg"><ThemeToggle className="lg-theme" />{children}</main>;
 }

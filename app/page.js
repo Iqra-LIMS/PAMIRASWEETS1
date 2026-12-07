@@ -7,7 +7,7 @@ export default function Home() {
         <section className="hero">
           <div className="hero-text">
             <p className="kicker">Stuffed dates, made to be given</p>
-            <h1>A Little Luxury in Every Gift.</h1>
+            <h1>A Little Sweet Luxury in Every Gift.</h1>
             <p className="lede">Choose your dates, your shape, your filling and your chocolate. We make it by hand and send it with a free gift card.</p>
             <div className="actions">
               <a href="#builder" className="btn">Design your dates</a>
@@ -44,7 +44,7 @@ export default function Home() {
         </section>
       </main>
       <footer className="footer" id="contact">
-        <div><span className="logo">PAMIRA</span><p>A Little Luxury in Every Gift.</p></div>
+        <div><span className="logo">PAMIRA</span><p>A Little Sweet Luxury in Every Gift.</p></div>
         <div className="contact"><a href="mailto:pamira@gmail.com">pamira@gmail.com</a><a href="https://wa.me/923421513871">WhatsApp: 0342 1513871</a></div>
         <p className="copy">© 2026 PAMIRA. Made with care in Pakistan.</p>
       </footer>

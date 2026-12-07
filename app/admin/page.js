@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { listOrders, setStatus, STATUSES } from "../../lib/orders.js";
 import { requireAdmin } from "../../lib/auth.js";
 import { logout } from "./actions";
+import ThemeToggle from "../../components/ThemeToggle";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "PAMIRA orders", robots: "noindex" };
@@ -91,7 +92,7 @@ export default async function Admin({ searchParams }) {
     <main className="ad">
       <header className="ad-bar">
         <h1>PAMIRA orders</h1>
-        <span className="ad-links"><Link href="/admin/prices" className="btn ghost">Edit prices</Link> <Link href="/admin/account" className="link">Account</Link> <Link href="/" className="link">View shop</Link> <form action={logout}><button className="link">Log out</button></form></span>
+        <span className="ad-links"><ThemeToggle /> <Link href="/admin/prices" className="btn ghost">Edit prices</Link> <Link href="/admin/account" className="link">Account</Link> <Link href="/" className="link">View shop</Link> <form action={logout}><button className="link">Log out</button></form></span>
       </header>
 
       <section className="ad-stats">
